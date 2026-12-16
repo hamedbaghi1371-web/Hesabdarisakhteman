@@ -1,0 +1,6 @@
+{
+  "appId": "ir.peymankar.accounting",
+  "appName": "حسابداری پیمانکار",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
