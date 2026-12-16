@@ -1,6 +1,4 @@
 from pathlib import Path
-import os
-
 gradle = Path("android/app/build.gradle")
 text = gradle.read_text()
 if "signingConfigs {" not in text:
@@ -18,5 +16,8 @@ if "signingConfigs {" not in text:
     if marker not in text:
         raise SystemExit("Could not locate buildTypes block in generated Android Gradle file")
     text = text.replace(marker, signing + marker, 1)
-    text = text.replace("        release {", "        release {\n            signingConfig signingConfigs.release", 1)
-gradle.write_text(text)
+idx = text.index("    buildTypes {")
+head, tail = text[:idx], text[idx:]
+if "signingConfig signingConfigs.release" not in tail:
+    tail = tail.replace("        release {", "        release {\n            signingConfig signingConfigs.release", 1)
+gradle.write_text(head + tail)
